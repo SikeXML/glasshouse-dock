@@ -58,7 +58,25 @@ One row of big app tiles over a full-screen picture, a clock and the weather if 
 - [Glasshouse](https://github.com/rorygallagher2024/glasshouse) installed, with **Glasshouse Home** switched on in its dashboard
 - Tested on an LG G4 (webOS 11.2) with Glasshouse 0.138. The code is plain ES5 like Glasshouse, so older TVs should work too; reports welcome.
 
-## Install
+## Install as a Glasshouse launcher (new, being tested)
+
+The dock now also comes as a **Glasshouse launcher**: a zip you upload on Glasshouse's dashboard, with nothing installed over SSH and nothing in Glasshouse changed. It uses only the launcher calls Glasshouse keeps the same between releases, so **a Glasshouse update no longer breaks it** and no boot script is needed.
+
+1. If the dock is installed the old way, uninstall it first (`sh /var/lib/tvweb/dock/uninstall.sh`). Your settings don't carry over; set them again in the dock's Settings.
+2. Download `glasshouse-dock.zip` from the [releases](https://github.com/SikeXML/glasshouse-dock/releases), or build it with `python3 tools/pack-launcher.py` (needs Pillow).
+3. In Glasshouse's dashboard: **Home → Custom → Upload a launcher**, pick the zip, and choose it.
+
+Settings open from the dock (Settings in the second row), or on a phone at `http://<tv-ip>:<port>/home/launcher/settings.html`. Where Glasshouse's dashboard has an access key, Glasshouse answers that page only on the TV itself.
+
+What the launcher version doesn't do, because a launcher is only a page and can't change the TV:
+
+- **Start on Home** and **Bring the dock back if the screen goes empty.** Both were asked for in Glasshouse itself: [glasshouse#2028](https://github.com/rorygallagher2024/glasshouse/issues/2028) and [glasshouse#2029](https://github.com/rorygallagher2024/glasshouse/issues/2029).
+- **Clean up webOS.** Switching off LG apps is proposed for Glasshouse in [glasshouse#2027](https://github.com/rorygallagher2024/glasshouse/pull/2027). Until then, the old install below still has it.
+- **My picture** is now saved as Glasshouse's own Home wallpaper (every time of day), and shown with the **Glasshouse** background.
+
+To try changes in a computer's browser without a TV: `node tools/dev-server.js --kit <glasshouse>/server/assets/home-kit.js`, then open `http://localhost:8765/home/launcher/`.
+
+## Install (old way, over SSH)
 
 **You need:** an LG TV rooted with the [Homebrew Channel](https://github.com/webosbrew/webos-homebrew-channel), and [Glasshouse](https://github.com/rorygallagher2024/glasshouse) installed.
 
