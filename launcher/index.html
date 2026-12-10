@@ -97,6 +97,7 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;outlin
 .rc div{padding:16px 14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .rc.focus{transform:scale(1.05);box-shadow:0 0 0 4px var(--accent)}
 #recentHint{font-size:19px;opacity:.6;margin-top:20px}
+body:focus{outline:none}
 #settingsFrame{position:absolute;top:0;left:0;width:100%;height:100%;border:0;z-index:60;background:#080b12;display:none}
 #toast{position:absolute;left:50%;top:6%;transform:translateX(-50%);background:rgba(20,24,34,.9);padding:16px 28px;border-radius:14px;font-size:24px;display:none;z-index:40}
 /* older TV browsers (webOS 6 and before) have no gap in flex rows: margins instead, only there */
@@ -467,11 +468,20 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;outlin
   window.dockCloseSettings = function () {
     var f = $('settingsFrame');
     if (f.style.display !== 'block') return;
-    f.style.display = 'none'; f.src = 'about:blank';
-    setMode('home'); load(true); window.focus();
+    f.onload = null;
+    f.style.display = 'none';
+    /* the TV's browser leaves the keys with a hidden frame: take them back */
+    try { f.blur(); } catch (e) {}
+    document.body.setAttribute('tabindex', '-1');
+    document.body.focus();
+    window.focus();
+    /* emptied after this key press, which the frame is still handling */
+    setTimeout(function () { if (f.style.display !== 'block') f.src = 'about:blank'; }, 0);
+    /* back where Settings was opened from: its tile is in the second row */
+    setMode(focus.row === 1 ? 'down' : 'home'); load(true);
   };
   if (window.Glasshouse) {
-    window.Glasshouse.onHome(function () { window.dockCloseSettings(); setMode('home'); focus = { row: 0, i: focus.i }; });
+    window.Glasshouse.onHome(function () { window.dockCloseSettings(); focus = { row: 0, i: Math.min(focus.i, Math.max(dock.length - 1, 0)) }; setMode('home'); });
     window.Glasshouse.onChanged(function () { load(); });
   }
 
@@ -493,7 +503,7 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;outlin
   setInterval(load, 5000);      /* settings changed from the phone show up within seconds */
   setInterval(tick, 1000);
   setInterval(function () { if (cfg) { weather(); var s = slot(); if ((s !== load.slot && cfg.wallpaper.type === 'glasshouse') || cfg.wallpaper.type === 'gallery') { load.slot = s; wallpaper(); } } }, 60000);
-  document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible') { setMode('home'); focus = { row: 0, i: focus.i }; load(true); } });
+  document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible') { focus = { row: 0, i: focus.i }; setMode('home'); load(true); } });
 })();
 </script>
 </body>

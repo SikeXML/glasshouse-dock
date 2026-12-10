@@ -58,11 +58,11 @@ One row of big app tiles over a full-screen picture, a clock and the weather if 
 - [Glasshouse](https://github.com/rorygallagher2024/glasshouse) installed, with **Glasshouse Home** switched on in its dashboard
 - Tested on an LG G4 (webOS 11.2) with Glasshouse 0.138. The code is plain ES5 like Glasshouse, so older TVs should work too; reports welcome.
 
-## Install as a Glasshouse launcher (new, being tested)
+## Install as a Glasshouse launcher (new)
 
 The dock now also comes as a **Glasshouse launcher**: a zip you upload on Glasshouse's dashboard, with nothing installed over SSH and nothing in Glasshouse changed. It uses only the launcher calls Glasshouse keeps the same between releases, so **a Glasshouse update no longer breaks it** and no boot script is needed.
 
-1. If the dock is installed the old way, uninstall it first (`sh /var/lib/tvweb/dock/uninstall.sh`). Your settings don't carry over; set them again in the dock's Settings.
+1. If the dock is installed the old way, uninstall it first (`sh /var/lib/tvweb/dock/uninstall.sh`). Your settings don't carry over; set them again in the dock's Settings. Uninstalling also switches back on the LG apps that **Clean up webOS** had switched off.
 2. Download `glasshouse-dock.zip` from the [releases](https://github.com/SikeXML/glasshouse-dock/releases), or build it with `python3 tools/pack-launcher.py` (needs Pillow).
 3. In Glasshouse's dashboard, switch on **Install app from a URL or file** on the Apps tab, then on the Home tab choose **Custom → Upload a launcher** and pick the zip. It takes Home's place within a few seconds.
 
