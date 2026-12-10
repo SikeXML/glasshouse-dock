@@ -1,2 +1,3 @@
 *.tmp
 *.dock-tmp
+dist/
