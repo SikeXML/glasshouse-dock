@@ -64,7 +64,7 @@ The dock now also comes as a **Glasshouse launcher**: a zip you upload on Glassh
 
 1. If the dock is installed the old way, uninstall it first (`sh /var/lib/tvweb/dock/uninstall.sh`). Your settings don't carry over; set them again in the dock's Settings.
 2. Download `glasshouse-dock.zip` from the [releases](https://github.com/SikeXML/glasshouse-dock/releases), or build it with `python3 tools/pack-launcher.py` (needs Pillow).
-3. In Glasshouse's dashboard: **Home → Custom → Upload a launcher**, pick the zip, and choose it.
+3. In Glasshouse's dashboard, switch on **Install app from a URL or file** on the Apps tab, then on the Home tab choose **Custom → Upload a launcher** and pick the zip. It takes Home's place within a few seconds.
 
 Settings open from the dock (Settings in the second row), or on a phone at `http://<tv-ip>:<port>/home/launcher/settings.html`. Where Glasshouse's dashboard has an access key, Glasshouse answers that page only on the TV itself.
 
